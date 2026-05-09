@@ -1,39 +1,143 @@
-import React from "react";
-import TextField from "@mui/material/TextField";
-import FooterPage from "../FooterPage";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import FooterPage from "../FooterPage";
 
 const GetStarted = () => {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = () => {
+    if (email) { setSubscribed(true); }
+  };
 
   return (
-    <div className="mt-10 border-2 border-[#4c4c4c] rounded-xl bg-[#f5f6fa] flex flex-col items-center">
-      <div className="flex flex-col items-center text-center gap-10">
-        <h1 className="font-impact text-8xl mt-20">Get started</h1>
-        <p className="font-jakarta text-lg w-2/3">Let’s build the future of Financial Interoperability, together.</p>
-        <button
-          className="px-6 py-2 bg-[#313d4f] text-white rounded-full border border-transparent
-          hover:border-gray-500 hover:bg-gradient-to-r from-blue-500 to-green-500 font-jakarta"
-          onClick={() => navigate("/merchant/signin")}
+    <div>
+      <section className="section px-6 pb-16 max-w-7xl mx-auto">
+        <div
+          className="rounded-3xl overflow-hidden relative"
+          style={{
+            background: "linear-gradient(135deg, rgba(82,198,168,0.08) 0%, rgba(79,142,247,0.08) 100%)",
+            border: "1px solid rgba(82,198,168,0.2)",
+          }}
         >
-          Get Started
-        </button>
-      </div>
-      <div className="w-3/4 mt-10 space-y-3">
-        <h1 className="font-jakarta text-lg">Be the first to know Cahex updates</h1>
-        <div className="flex flex-row w-full items-center">
-        <h2 className="font-manrope font-extrabold font-lg flex-1">Email Address</h2>
-        <button
-          className="px-6 py-2 bg-[#313d4f] text-white rounded-full font-jakarta hover:bg-[#485a75] ease-in-out transition duration-300"
-        >
-          Subscribe
-        </button>
+          {/* Top glow */}
+          <div
+            className="absolute"
+            style={{
+              top: "-60px", left: "50%", transform: "translateX(-50%)",
+              width: "500px", height: "300px",
+              background: "radial-gradient(ellipse, rgba(82,198,168,0.15), transparent 70%)",
+            }}
+          />
+
+          <div className="relative z-10 p-12 lg:p-20">
+            <div className="max-w-3xl mx-auto text-center space-y-8">
+              <div className="badge inline-flex">
+                <span className="badge-dot" />
+                Get Started Today
+              </div>
+
+              <h2
+                className="font-syne font-bold"
+                style={{ fontSize: "clamp(38px, 5vw, 72px)", color: "#e8eaf0", lineHeight: 1.1 }}
+              >
+                Build the Future of{" "}
+                <span className="grad-text">Financial Interoperability</span>
+              </h2>
+
+              <p
+                className="text-lg"
+                style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Let's build the future of Financial Interoperability, together.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => navigate("/merchant/signin")}
+                  className="px-8 py-4 rounded-full font-syne font-semibold transition-all duration-300"
+                  style={{
+                    background: "linear-gradient(135deg, #52c6a8, #4f8ef7)",
+                    color: "#06080f",
+                    boxShadow: "0 0 40px rgba(82,198,168,0.3)",
+                    fontSize: "15px",
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 0 60px rgba(82,198,168,0.55)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 0 40px rgba(82,198,168,0.3)"; }}
+                >
+                  Get Started — It's Free
+                </button>
+                <button
+                  className="px-8 py-4 rounded-full font-syne font-semibold transition-all duration-300"
+                  style={{
+                    color: "#e8eaf0",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "rgba(255,255,255,0.04)",
+                    fontSize: "15px",
+                  }}
+                >
+                  Read Documentation
+                </button>
+              </div>
+            </div>
+
+            {/* Email subscribe */}
+            <div className="grad-divider my-16 max-w-xl mx-auto" />
+
+            <div className="max-w-md mx-auto text-center">
+              <div
+                className="font-syne font-semibold text-white mb-2"
+                style={{ fontSize: "15px" }}
+              >
+                Be the first to know Cahex updates
+              </div>
+              <div
+                className="text-sm mb-5"
+                style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif" }}
+              >
+                No spam. Product updates only.
+              </div>
+
+              {subscribed ? (
+                <div
+                  className="px-6 py-3 rounded-xl font-syne font-semibold text-sm"
+                  style={{ background: "rgba(82,198,168,0.1)", border: "1px solid rgba(82,198,168,0.3)", color: "#52c6a8" }}
+                >
+                  ✓ You're subscribed!
+                </div>
+              ) : (
+                <div
+                  className="flex gap-2 rounded-xl p-1.5"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+                >
+                  <input
+                    type="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    className="flex-1 bg-transparent outline-none px-4 text-sm"
+                    style={{ color: "#e8eaf0", fontFamily: "'DM Sans', sans-serif" }}
+                    onKeyDown={e => e.key === "Enter" && handleSubscribe()}
+                  />
+                  <button
+                    onClick={handleSubscribe}
+                    className="px-5 py-2.5 rounded-lg font-syne font-semibold text-sm transition-all duration-200"
+                    style={{
+                      background: "linear-gradient(135deg, #52c6a8, #4f8ef7)",
+                      color: "#06080f",
+                    }}
+                  >
+                    Subscribe
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-        <div className="w-full pb-10">
-        <TextField id="standard-basic" label="Your Email" variant="standard" type="email" className="w-full" />
-        </div>
-        <FooterPage/>
-      </div>
+      </section>
+
+      <FooterPage />
     </div>
   );
 };

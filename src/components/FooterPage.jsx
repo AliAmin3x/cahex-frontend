@@ -1,67 +1,90 @@
-import { FaXTwitter } from "react-icons/fa6";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaDiscord } from "react-icons/fa6";
-import { FaFacebookF } from "react-icons/fa";
-import { FaTelegramPlane } from "react-icons/fa";
-
+import { FaXTwitter, FaDiscord } from "react-icons/fa6";
+import { FaLinkedinIn, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
 
 const FooterPage = () => {
-    return (
-      <footer className="bg-[#f5f6fa] py-8 px-6">
-        <div className="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-[#4b5563]">
-          {/* Company Section */}
-          <div>
-            <h3 className="font-bold text-lg mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li className="cursor-pointer">Cahex Finance</li>
-              <li className="cursor-pointer">Blog</li>
-              <li className="cursor-pointer">Medium</li>
-              <li className="cursor-pointer">Brand Kit</li>
-              <li className="cursor-pointer">Press Kit</li>
-              <li className="cursor-pointer">Support</li>
-            </ul>
-          </div>
-  
-          {/* Our Network Section */}
-          <div>
-            <h3 className="font-bold text-lg mb-4">Our Network</h3>
-            <ul className="space-y-2">
-              <li className="cursor-pointer">Products</li>
-              <li className="cursor-pointer">Use Cases</li>
-              <li className="cursor-pointer">Developers</li>
-              <li className="cursor-pointer">Learn</li>
-              <li className="cursor-pointer">Community</li>
-            </ul>
-          </div>
-  
-          {/* Legal Section */}
-          <div>
-            <h3 className="font-bold text-lg mb-4">Legal</h3>
-            <ul className="space-y-2">
-              <li className="cursor-pointer">Terms & Conditions</li>
-              <li className="cursor-pointer">Airdrop Terms & Conditions</li>
-              <li className="cursor-pointer">Privacy Policy</li>
-            </ul>
-          </div>
-  
-          {/* Social Icons and Copyright */}
-          <div className="flex flex-col items-center md:items-end space-y-4">
-            <div className="flex space-x-4">
-              {/* Replace these with appropriate icons */}
-              <span className="w-6 h-6 items-center justify-center flex cursor-pointer"><FaXTwitter/></span>
-              <span className="w-6 h-6 items-center justify-center flex cursor-pointer"><FaLinkedinIn/></span>
-              <span className="w-6 h-6 items-center justify-center flex cursor-pointer"><FaDiscord/></span>
-              <span className="w-6 h-6 items-center justify-center flex cursor-pointer"><FaFacebookF/></span>
-              <span className="w-6 h-6 items-center justify-center flex cursor-pointer"><FaTelegramPlane/></span>
+  return (
+    <footer
+      style={{
+        background: "rgba(13,17,32,0.8)",
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-8 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-1">
+            <div className="flex items-center gap-2 mb-4">
+              <div
+                className="w-7 h-7 rounded-lg flex items-center justify-center"
+                style={{ background: "linear-gradient(135deg, #52c6a8, #4f8ef7)", boxShadow: "0 0 15px rgba(82,198,168,0.35)" }}
+              >
+                <span className="font-syne font-bold text-xs" style={{ color: "#06080f" }}>C</span>
+              </div>
+              <span className="font-syne font-bold text-white">CAHEX</span>
             </div>
-            <p className="text-sm text-center md:text-right">
-              © 2024. All rights reserved by Network
+            <p
+              className="text-sm leading-relaxed"
+              style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif", maxWidth: "200px" }}
+            >
+              The universal liquidity protocol for fiat and crypto interoperability.
             </p>
+            <div className="flex gap-3 mt-5">
+              {[FaXTwitter, FaLinkedinIn, FaDiscord, FaFacebookF, FaTelegramPlane].map((Icon, i) => (
+                <button
+                  key={i}
+                  className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", color: "var(--c-muted)" }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(82,198,168,0.4)"; e.currentTarget.style.color = "#52c6a8"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.color = "var(--c-muted)"; }}
+                >
+                  <Icon size={13} />
+                </button>
+              ))}
+            </div>
           </div>
+
+          {/* Links */}
+          {[
+            { title: "Company", items: ["Cahex Finance", "Blog", "Medium", "Brand Kit", "Press Kit", "Support"] },
+            { title: "Network", items: ["Products", "Use Cases", "Developers", "Learn", "Community"] },
+            { title: "Legal", items: ["Terms & Conditions", "Airdrop Terms", "Privacy Policy"] },
+          ].map(({ title, items }) => (
+            <div key={title}>
+              <div className="font-syne font-semibold text-white text-sm mb-4">{title}</div>
+              <ul className="space-y-2.5">
+                {items.map((item) => (
+                  <li
+                    key={item}
+                    className="text-sm cursor-pointer transition-colors duration-150"
+                    style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif" }}
+                    onMouseEnter={e => { e.currentTarget.style.color = "#e8eaf0"; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = "var(--c-muted)"; }}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </footer>
-    );
-  };
-  
-  export default FooterPage;
-  
+
+        <div className="grad-divider mb-6" />
+
+        <div
+          className="flex flex-col md:flex-row justify-between items-center gap-3 text-xs"
+          style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif" }}
+        >
+          <span>© 2024 CAHEX Network. All rights reserved.</span>
+          <span
+            className="font-mono-space"
+            style={{ fontSize: "10px", color: "rgba(82,198,168,0.4)" }}
+          >
+            Universal Liquidity Protocol v1.0
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default FooterPage;

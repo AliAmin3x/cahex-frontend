@@ -1,88 +1,76 @@
 import React from "react";
 
+const features = [
+  { title: "Uncompromising Security", icon: "🔐" },
+  { title: "Built-In Regulatory Compliance", icon: "⚖️" },
+  { title: "Web3 API Integration", icon: "🔗" },
+];
+
 const AssetAgnosticism = () => {
   return (
-    <div className="relative bg-[#313d4f]  rounded-xl overflow-hidden pt-10 pb-44">
-      {/* Original Background Image */}
-      <img
-        src="/Images/6733647cd63c2616b1e0a5c1_product-lines-nolines.svg.png"
-        alt="Background"
-        className="w-full h-full object-cover"
-      />
+    <section className="section px-6 py-24 max-w-7xl mx-auto">
+      <div
+        className="rounded-3xl overflow-hidden relative"
+        style={{
+          background: "linear-gradient(135deg, #0d1120 0%, #0a1a14 100%)",
+          border: "1px solid rgba(82,198,168,0.12)",
+          boxShadow: "0 0 80px rgba(82,198,168,0.06)",
+        }}
+      >
+        {/* Grid bg overlay */}
+        <div className="absolute inset-0 grid-bg opacity-50" />
 
-      {/* Absolute Positioned Content */}
-      <div className="absolute inset-0 flex flex-col items-center pt-10">
-        <h1 className="text-white font-impact text-7xl">Asset Agnosticism</h1>
-        <div className="mt-20 space-y-7">
-          <div className="flex flex-row gap-10">
-            {/* Box 1 */}
-            <div className="relative border-2 border-[#d6d8dc] rounded-xl w-64 h-24 flex items-center justify-center bg-transparent text-center">
-              <div className="absolute inset-2 pointer-events-none">
-                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#d6d8dc] rounded-tl-xl"></div>
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#d6d8dc] rounded-tr-xl"></div>
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#d6d8dc] rounded-bl-xl"></div>
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#d6d8dc] rounded-br-xl"></div>
-              </div>
-              <h1 className="text-xl font-bold font-jakarta text-white">
-                Uncompromising <br /> Security
-              </h1>
-            </div>
+        {/* Radial glow */}
+        <div
+          className="absolute"
+          style={{
+            top: "-100px", left: "50%", transform: "translateX(-50%)",
+            width: "600px", height: "400px",
+            background: "radial-gradient(ellipse, rgba(82,198,168,0.1) 0%, transparent 70%)",
+          }}
+        />
 
-            {/* Box 2 */}
-            <div className="relative border-2 border-[#d6d8dc] rounded-xl w-64 h-24 flex items-center justify-center bg-transparent text-center">
-              <div className="absolute inset-2 pointer-events-none">
-                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#d6d8dc] rounded-tl-xl"></div>
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#d6d8dc] rounded-tr-xl"></div>
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#d6d8dc] rounded-bl-xl"></div>
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#d6d8dc] rounded-br-xl"></div>
-              </div>
-              <h1 className="text-xl font-bold font-jakarta text-white">
-                Built-In Regulatory Compliance
-              </h1>
-            </div>
-
-            {/* Box 3 */}
-            <div className="relative border-2 border-[#d6d8dc] rounded-xl w-64 h-24 flex items-center justify-center text-center">
-              <div className="absolute inset-2 pointer-events-none">
-                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#d6d8dc] rounded-tl-xl"></div>
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#d6d8dc] rounded-tr-xl"></div>
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#d6d8dc] rounded-bl-xl"></div>
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#d6d8dc] rounded-br-xl"></div>
-              </div>
-              <h1 className="text-xl font-bold font-jakarta text-white">
-                Web3 API Integration
-              </h1>
-            </div>
+        <div className="relative z-10 px-12 py-20 flex flex-col items-center text-center">
+          <div className="badge mb-6">
+            <span className="badge-dot" />
+            Protocol Layer
           </div>
 
-          {/* Text Below */}
-          <div className="w-full flex text-center items-center flex-col gap-3">
-            <h1 className="font-jakarta font-normal text-xl text-white w-2/3">
-              Enabling Payment Gateways to Accept Cahex Payments with our
-              Network’s Technology
-            </h1>
-            <h2 className="font-jakarta font-bold text-2xl text-white">
-              Universal Liquidity Protocol
-            </h2>
+          <h2
+            className="font-syne font-bold mb-4"
+            style={{ fontSize: "clamp(36px, 5vw, 64px)", color: "#e8eaf0", letterSpacing: "-0.02em" }}
+          >
+            Asset <span className="grad-text">Agnosticism</span>
+          </h2>
+
+          <p
+            className="max-w-xl mb-16 text-base"
+            style={{ color: "var(--c-muted)", fontFamily: "'DM Sans', sans-serif", lineHeight: 1.7 }}
+          >
+            Enabling Payment Gateways to Accept Cahex Payments with our Network's Technology — Universal Liquidity Protocol.
+          </p>
+
+          {/* Feature cards */}
+          <div className="flex flex-col sm:flex-row gap-5 w-full max-w-3xl">
+            {features.map(({ title, icon }) => (
+              <div
+                key={title}
+                className="flex-1 glow-box rounded-2xl p-6 text-center cursor-default transition-all duration-300 corner-tl corner-br"
+                style={{ background: "rgba(255,255,255,0.03)" }}
+              >
+                <div className="text-3xl mb-3">{icon}</div>
+                <div
+                  className="font-syne font-semibold text-sm"
+                  style={{ color: "#e8eaf0", lineHeight: 1.4 }}
+                >
+                  {title}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <img
-        src="/Images/shape.png"
-        alt="Decor 1"
-        className="absolute bottom-10 right-10 w-20 h-20"
-      />
-      <img
-        src="/Images/66179f39a6c8261869098f79_decor-344-299.svg.png"
-        alt="Decor 2"
-        className="absolute top-32 left-0 w-32 h-auto"
-      />
-      <img
-        src="/Images/66179f39a6c8261869098f79_decor-344-299.svg.png"
-        alt="Decor 2"
-        className="absolute bottom-20 right-0 w-32 h-auto"
-      />
-    </div>
+    </section>
   );
 };
 
