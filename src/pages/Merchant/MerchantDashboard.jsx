@@ -1,27 +1,21 @@
-import React from 'react'
-import Navbar from '../../components/Admin/Navbar'
-import Sidebar from '../../components/Merchant/Sidebar'
-import MerchantAnalytics from '../../components/Merchant/MerchantAnalytics'
-import GrossVolumeGraph from '../../components/Merchant/GrossVolumeGraph'
-import PaymentInsights from '../../components/Merchant/PaymentInsights'
+import React from "react";
+import Navbar from "../../components/Admin/Navbar";
+import Sidebar from "../../components/Merchant/Sidebar";
+import MerchantAnalytics from "../../components/Merchant/MerchantAnalytics";
+import GrossVolumeGraph from "../../components/Merchant/GrossVolumeGraph";
+import PaymentInsights from "../../components/Merchant/PaymentInsights";
 
-const MerchantDashboard = () => {
-  return (
-    <div>
-      <Navbar/>
-      <div className='pt-16'>
-        <Sidebar>
-        <h1 className="font-impact text-4xl">Dashboard</h1>
-        <div className='space-y-7 pb-5'>
-          <MerchantAnalytics/>
-          <GrossVolumeGraph/>
-          <PaymentInsights/>
-        </div>
+const MerchantDashboard = () => (
+  <div style={{ background: "var(--c-bg)", minHeight: "100vh" }}>
+    <Sidebar>
+      <Navbar title="Dashboard" />
+      <main className="pt-20 px-6 pb-8 space-y-5">
+        <MerchantAnalytics />
+        <GrossVolumeGraph />
+        <PaymentInsights />
+      </main>
+    </Sidebar>
+  </div>
+);
 
-        </Sidebar>
-      </div>
-    </div>
-  )
-}
-
-export default MerchantDashboard
+export default MerchantDashboard;

@@ -1,56 +1,43 @@
 import { FiChevronRight } from "react-icons/fi";
 
-const PaymentInsights = () => {
-  return (
-    <div className="w-full bg-white p-6 rounded-xl shadow-md font-jakarta">
-      <div className="flex flex-col  gap-3 w-full">
-        <h1 className="font-impact text-2xl">Payment Insights</h1>
-        <div className="flex flex-row gap-4 w-full">
-          <div className="bg-white shadow-md rounded-xl p-4 w-1/3 flex flex-col">
-            <div className="w-full flex-1">
-              <h3 className="text-blue-700 font-medium">Transfers</h3>
-              <p className="text-2xl font-bold mt-1">
-                $76.000{" "}
-                <span className="font-normal text-xl">Next Transfer</span>
-              </p>
-            </div>
-            <div className="border-t mt-4 pt-3 flex justify-between items-center text-gray-600 hover:text-black cursor-pointer">
-              <span>View Transfers</span>
-              <FiChevronRight />
-            </div>
-          </div>
+const cards = [
+  { label: "Transfers",  value: "$76,000",  sub: "Next transfer",       link: "View Transfers",  color: "#52c6a8" },
+  { label: "Disputes",   value: "0",        sub: "Unanswered (2 weeks)", link: "View Disputes",   color: "#4f8ef7" },
+  { label: "Radar",      value: "0",        sub: "Payments (2 weeks)",   link: "View Reviews",    color: "#f97316" },
+];
 
-          <div className="bg-white shadow-md rounded-xl p-4 w-1/3 flex flex-col">
-            <div className="w-full flex-1">
-              <h3 className="text-blue-700 font-medium">Disputes</h3>
-              <p className="text-2xl font-bold mt-1">
-                0 <span className="font-normal text-xl">unanswered</span>
-              </p>
-              <p className="text-gray-500 text-sm">In past 2 weeks</p>
-            </div>
-            <div className="border-t mt-4 pt-3 flex justify-between items-center text-gray-600 hover:text-black cursor-pointer">
-              <span>View Disputes</span>
-              <FiChevronRight />
-            </div>
+const PaymentInsights = () => (
+  <div
+    className="glow-box rounded-2xl p-6"
+    style={{ background: "rgba(13,17,32,0.8)" }}
+  >
+    <div className="font-syne font-bold text-white text-lg mb-5">Payment Insights</div>
+    <div className="grid grid-cols-3 gap-4">
+      {cards.map(({ label, value, sub, link, color }) => (
+        <div
+          key={label}
+          className="rounded-xl p-5 flex flex-col justify-between transition-all duration-200 cursor-default"
+          style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", minHeight: "140px" }}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = `${color}30`; e.currentTarget.style.background = `${color}06`; }}
+          onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)"; e.currentTarget.style.background = "rgba(255,255,255,0.02)"; }}
+        >
+          <div>
+            <div className="text-xs font-syne font-semibold mb-2" style={{ color }}>{label}</div>
+            <div className="font-syne font-bold text-white text-2xl">{value}</div>
+            <div className="text-xs mt-1" style={{ color: "var(--c-muted)", fontFamily: "'DM Sans',sans-serif" }}>{sub}</div>
           </div>
-
-          <div className="bg-white shadow-md rounded-xl p-4 w-1/3 flex flex-col">
-            <div className="flex-1 w-full">
-              <h3 className="text-blue-700 font-medium">Radar</h3>
-              <p className="text-2xl font-bold mt-1">
-                0 <span className="font-normal text-xl">Payments</span>
-              </p>
-              <p className="text-gray-500 text-sm">In past 2 weeks</p>
-            </div>
-            <div className="border-t mt-4 pt-3 flex justify-between items-center text-gray-600 hover:text-black cursor-pointer">
-              <span>View Reviews</span>
-              <FiChevronRight />
-            </div>
+          <div
+            className="flex items-center justify-between pt-3 mt-3 text-xs font-syne font-medium cursor-pointer transition-colors"
+            style={{ borderTop: "1px solid rgba(255,255,255,0.05)", color: "var(--c-muted)" }}
+            onMouseEnter={e => { e.currentTarget.style.color = "#e8eaf0"; }}
+            onMouseLeave={e => { e.currentTarget.style.color = "var(--c-muted)"; }}
+          >
+            {link} <FiChevronRight size={13} />
           </div>
         </div>
-      </div>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
 export default PaymentInsights;

@@ -1,58 +1,56 @@
-import { TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+
+const Field = ({ label, placeholder }) => (
+  <div>
+    <label className="block text-xs font-syne font-medium mb-1.5" style={{ color: "#e8eaf0" }}>{label}</label>
+    <input type="text" placeholder={placeholder}
+      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+      style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "#e8eaf0", fontFamily: "'DM Sans',sans-serif" }}
+      onFocus={e => { e.target.style.borderColor = "rgba(82,198,168,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(82,198,168,0.08)"; }}
+      onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
+    />
+  </div>
+);
 
 export default function AddressInfo() {
   const navigate = useNavigate();
-
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#2a3e5f] font-jakarta">
-      <div className="bg-white p-8 rounded-2xl shadow-lg w-2/6">
-        <div className="flex flex-row justify-between">
-          <h1 className="font-extrabold text-[#2a3e5f]">CAHEX</h1>
-          <h2 className="text-black text-sm">Step 3 of 3</h2>
-        </div>
-        <h2 className="text-4xl font-semibold mt-5">Address Information</h2>
-        <p className="text-gray-600 mb-4">Provide your address information</p>
-
-        <div className="mb-4">
-          <TextField
-            label="Business State"
-            type="text"
-            className="mt-1 block w-full px-4 py-2 border rounded-md focus:ring-[#2a3e5f] border-[#2a3e5f]"
-          />
+    <div className="min-h-screen flex items-center justify-center p-6" style={{ background: "var(--c-bg)" }}>
+      <div className="absolute inset-0 grid-bg opacity-30" />
+      <div className="relative z-10 w-full max-w-md">
+        <div className="flex items-center gap-3 justify-center mb-8">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center font-syne font-bold text-sm" style={{ background: "linear-gradient(135deg,#52c6a8,#4f8ef7)", color: "#06080f", boxShadow: "0 0 24px rgba(82,198,168,0.4)" }}>C</div>
+          <span className="font-syne font-bold text-white text-xl">CAHEX</span>
         </div>
 
-        <div className="mb-4">
-          <TextField
-            label="Current Address"
-            type="text"
-            className="mt-1 block w-full px-4 py-2 border rounded-md focus:ring-[#2a3e5f] border-[#2a3e5f]"
-          />
+        <div className="rounded-2xl p-8 space-y-5" style={{ background: "rgba(13,17,32,0.9)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)" }}>
+          <div className="flex items-center gap-2">
+            {[1,2,3].map(n => (
+              <div key={n} className="flex-1 h-1 rounded-full" style={{ background: "linear-gradient(90deg,#52c6a8,#4f8ef7)" }} />
+            ))}
+          </div>
+          <div className="flex justify-between">
+            <span className="font-syne font-semibold text-white text-xl">Address Information</span>
+            <span className="text-xs font-mono-space" style={{ color: "var(--c-muted)" }}>Step 3 of 3</span>
+          </div>
+          <p className="text-sm" style={{ color: "var(--c-muted)", fontFamily: "'DM Sans',sans-serif" }}>Last step — provide your address details.</p>
+
+          <Field label="Business State" placeholder="e.g. California" />
+          <Field label="Current Address" placeholder="123 Main Street" />
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Plot Number" placeholder="Plot 42" />
+            <Field label="Land Mark" placeholder="Near City Hall" />
+          </div>
+          <Field label="Postal Code" placeholder="90210" />
+
+          <button
+            onClick={() => navigate("/merchant/signup/kyc-success")}
+            className="w-full py-3.5 rounded-xl font-syne font-semibold text-sm transition-all duration-300"
+            style={{ background: "linear-gradient(135deg,#52c6a8,#4f8ef7)", color: "#06080f", boxShadow: "0 0 30px rgba(82,198,168,0.25)" }}
+            onMouseEnter={e => e.currentTarget.style.boxShadow = "0 0 50px rgba(82,198,168,0.5)"}
+            onMouseLeave={e => e.currentTarget.style.boxShadow = "0 0 30px rgba(82,198,168,0.25)"}
+          >Submit →</button>
         </div>
-
-        <div className="mb-4">
-          <TextField
-            label="Plot Number"
-            type="text"
-            className="mt-1 block w-full px-4 py-2 border rounded-md focus:ring-[#2a3e5f] border-[#2a3e5f]"
-          />
-        </div>
-
-        <div className="mb-4">
-          <TextField
-            label="Land Mark"
-            type="text" 
-            className="mt-1 block w-full px-4 py-2 border rounded-md focus:ring-[#2a3e5f] border-[#2a3e5f]"
-          />
-        </div>
-
-        <button
-          className="w-full bg-[#2a3e5f] text-white py-2 rounded-md hover:bg-[#131c2c]"
-          onClick={() => navigate("/merchant/signup/kyc-success")}
-        >
-          Proceed
-        </button>
-
       </div>
     </div>
   );

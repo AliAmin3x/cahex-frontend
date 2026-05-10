@@ -1,82 +1,28 @@
-import { BsFillPeopleFill } from "react-icons/bs";
-import { RxCountdownTimer } from "react-icons/rx";
-import { VscGraphLine } from "react-icons/vsc";
-import { BsFillBoxFill } from "react-icons/bs";
-import { IoMdTrendingUp } from "react-icons/io";
-import { IoMdTrendingDown } from "react-icons/io";
+import { IoMdTrendingUp, IoMdTrendingDown } from "react-icons/io";
 
-const MerchantAnalytics = () => {
-  const stats = [
-    {
-      title: "Total Merchants",
-      value: "689",
-      icon: <BsFillPeopleFill color="#8280ff" size={25} />,
-      change: "8.5",
-      changeType: "up",
-      changeText: "Up from past month",
-      color: "#e5e4ff",
-    },
-    {
-      title: "Total Transactions",
-      value: "10,231",
-      icon: <BsFillBoxFill color="#fec53d" size={25} />,
-      change: "1.3",
-      changeType: "up",
-      changeText: "Up from past week",
-      color: "#fff3d6",
-    },
-    {
-      title: "Transaction Volume",
-      value: "$89,000",
-      icon: <VscGraphLine color="#4ad991" size={25} />,
-      change: "4.3",
-      changeType: "down",
-      changeText: "Down from yesterday",
-      color: "#d9f7e8",
-    },
-    {
-      title: "Fraud Alerts",
-      value: "47%",
-      icon: <RxCountdownTimer color="#ff9871" size={25} />,
-      change: "1.8",
-      changeType: "up",
-      changeText: "Up from yesterday",
-      color: "#ffded1",
-    },
-  ];
+const stats = [
+  { title: "Total Merchants",    value: "689",     change: "8.5", up: true,  icon: "👥", color: "#52c6a8" },
+  { title: "Total Transactions", value: "10,231",  change: "1.3", up: true,  icon: "📦", color: "#4f8ef7" },
+  { title: "Transaction Volume", value: "$89,000", change: "4.3", up: false, icon: "📈", color: "#52c6a8" },
+  { title: "Fraud Alerts",       value: "47%",     change: "1.8", up: true,  icon: "⚠️", color: "#f7931a" },
+];
 
-  return (
-    <div className="flex gap-4 py-6 bg-gray-100">
-      {stats.map((stat, index) => (
-        <StatCard key={index} stat={stat} />
-      ))}
-    </div>
-  );
-};
-
-const StatCard = ({ stat }) => {
-  return (
-    <div className="bg-white p-4 rounded-2xl shadow-md w-1/4">
-      <div className="flex justify-between items-center">
-        <h3 className="text-[#636466] text-lg font-jakarta font-bold">{stat.title}</h3>
-        <div
-          className="p-3 rounded-2xl text-xl"
-          style={{ backgroundColor: stat.color }}
-        >
-          {stat.icon}
+const MerchantAnalytics = () => (
+  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    {stats.map((s) => (
+      <div key={s.title} className="glow-box rounded-2xl p-5 transition-all duration-300" style={{ background: "rgba(13,17,32,0.8)" }}>
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-xs font-syne font-medium" style={{ color: "var(--c-muted)" }}>{s.title}</span>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg" style={{ background: `${s.color}12`, border: `1px solid ${s.color}25` }}>{s.icon}</div>
+        </div>
+        <div className="font-syne font-bold text-2xl text-white mb-2">{s.value}</div>
+        <div className="flex items-center gap-1.5 text-xs" style={{ color: s.up ? "#52c6a8" : "#ff6b6b", fontFamily: "'DM Sans',sans-serif" }}>
+          {s.up ? <IoMdTrendingUp /> : <IoMdTrendingDown />}
+          <span>{s.change}% {s.up ? "up" : "down"} from last period</span>
         </div>
       </div>
-      <h2 className="text-2xl font-extrabold mt-2 font-jakarta mb-5">{stat.value}</h2>
-      <p
-        className={`font-jakarta text-sm flex items-center mt-1 gap-1 ${
-          stat.changeType === "up" ? "text-green-500" : "text-red-500"
-        }`}
-      >
-        {stat.changeType === "up" ? <IoMdTrendingUp/> : <IoMdTrendingDown/>} {stat.change}%{" "}
-        {stat.changeText}
-      </p>
-    </div>
-  );
-};
+    ))}
+  </div>
+);
 
 export default MerchantAnalytics;
